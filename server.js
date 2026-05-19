@@ -4,6 +4,10 @@ require('dotenv').config();
 
 const app = express();
 
+app.get('/', (req, res) => {
+  res.send('Pharmacare Backend is Running Successfully 🚀');
+});
+
 // ── Middleware ────────────────────────────────
 app.use(cors({
   origin: [
@@ -44,6 +48,6 @@ app.use((err, req, res, next) => {
 
 // ── Start server ──────────────────────────────
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`🚀 PharmaCare API running on http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 PharmaCare API running on port ${PORT}`);
 });
